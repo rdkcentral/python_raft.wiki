@@ -46,10 +46,8 @@ The **configs** directory is used to store the common configuration for yours te
 The below commands will create this structure for you:
 
 ```sh
-mkdir tests
-cd tests
-mkdir common
-mkdir configs
+mkdir -p tests/common
+mkdir tests/configs
 ```
 
 ## Install script
