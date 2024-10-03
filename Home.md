@@ -6,4 +6,4 @@
 
 ## Raft Module Extensions
 
-- [HDMI-CEC-Controller-Extension](https://github.com/rdkcentral/python_raft/wiki/HDMI-CEC-Controller-Extension-for-%60raft_framework%60)
+- [HDMI-CEC-Controller-Extension](https://github.com/rdkcentral/python_raft/wiki/HDMI-CEC-Controller-Extension)
