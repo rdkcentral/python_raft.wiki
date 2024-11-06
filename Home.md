@@ -12,7 +12,7 @@
 - [Device Manager](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/device_manager.md)
 - [Log Module](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/log_module.md)
 - [Outbound Client](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/outbound_client.md)
-- [Power Modules](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/power_modules.md)
+- [Power Control](https://github.com/rdkcentral/python_raft/wiki/Core-Framework:-Power-Control)
 - [Rack Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/rack_controller.md)
 - [Test Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/test_controller.md)
 - [Webpage Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/webpage_controller.md)
