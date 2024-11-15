@@ -38,11 +38,11 @@ This document describes the `commonRemote` module, a Python module designed to p
 
    ```yaml
    - name: "MyOlimexMap"
+     prefix: "OLIMEX_" # Optional prefix for translated keys
      codes:
        UP: "0x20"
        DOWN: "0x21"
        POWER: "0x0C"
-     prefix: "OLIMEX_" # Optional prefix for translated keys
    ```
 
 3. **Key Translation:** When `sendKey("POWER")` is called:
@@ -51,7 +51,6 @@ This document describes the `commonRemote` module, a Python module designed to p
    * It looks up "POWER" in the map and finds its corresponding code (e.g., "0x0C").
    * If a prefix is defined (e.g., "OLIMEX_"), it's added to the code.
    * The final command (e.g., "OLIMEX_0x0C") is sent to the remote.
-
 
 ## Usage Example
 
@@ -63,19 +62,18 @@ from framework.core.webpageModules.commonRemote import commonRemoteClass
 my_remote = commonRemoteClass(my_logger, remote_config)  # Initialize with remote configuration
 
 # Send the "OK" key (which might be mapped to "ENTER" on the remote)
-my_remote.sendKey(rc.OK) 
+my_remote.setKeyMap("rc6")
+my_remote.sendKey(rc.ENTER) 
 
 # Switch to a different remote
-new_remote_config = ... # Load configuration for another remote
-my_remote.remoteConfig = new_remote_config 
+my_remote.setKeyMap("tpv")
+my_remote.sendKey(rc.ENTER) 
 ```
-
 ## Benefits
 
 * **Simplified Test Scripts:** Test scripts remain independent of specific remote control implementations.
 * **Maintainability:** Key mappings are centralized in configuration files, making updates and modifications easier.
 * **Flexibility:** Supports various remote types and allows for custom key mappings.
-
 
 ## Configuration
 
@@ -92,180 +90,183 @@ Key map files are YAML files that define the mapping between standard key names 
 **Example `olimex_map.yml`:**
 
 ```yaml
-- name: "MyOlimexMap"
-  codes:
-    UP: "0x20"
-    DOWN: "0x21"
-    POWER: "0x0C"
-  prefix: "OLIMEX_" # Optional prefix for translated keys
+remoteMaps:
+  remoteCommanderMap0:
+    name: "MyOlimexMap"
+    prefix: "OLIMEX_" # Optional prefix for translated keys
+    codes:
+      UP: "0x20"
+      DOWN: "0x21"
+      POWER: "0x0C"
+      SELECT: "select"
 ```
 
 ## Example remote commander maps
 
 ```yaml
 remoteMaps:
-    remoteCommanderMap0:
-        name : "rc6"
-        prefix: "RC6="
-        codes:
-            #-------------PORTABLE:--------------
-            NUM_0 : "0"
-            NUM_1 : "1"
-            NUM_2 : "2"
-            NUM_3 : "3"
-            NUM_4 : "4"
-            NUM_5 : "5"
-            NUM_6 : "6"
-            NUM_7 : "7"
-            NUM_8 : "8"
-            NUM_9 : "9"
-            # PREVPROG = "0x0A" # No action
-            POWER : "OnOff"
-            MUTE  : "Mute"
-            VOL_UP : "VolUp"
-            VOL_DOWN : "VolDown"
-            PAUSE : "Pause"
-            DOWN : "NavDown"
-            LEFT : "NavLeft"
-            RIGHT : "NavRight"
-            SELECT : "NavEnter"
-            HOME : "Home"
-            #---------NON-PORTABLE:--------------
-            BACK : "Back"
-            CROSS : "Cross"
-            MIC : "Mic"
-            RGYB : "Rgyb"
-            MENU : "Menu"
-            PICK_UP : "PickUp"
-            EXIT: "Back"
-            EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
-            #------------------------------------
+  remoteCommanderMap0:
+    name : "rc6"
+    prefix: "RC6="
+    codes:
+     #-------------PORTABLE:--------------
+     NUM_0 : "0"
+     NUM_1 : "1"
+     NUM_2 : "2"
+     NUM_3 : "3"
+     NUM_4 : "4"
+     NUM_5 : "5"
+     NUM_6 : "6"
+     NUM_7 : "7"
+     NUM_8 : "8"
+     NUM_9 : "9"
+     # PREVPROG = "0x0A" # No action
+     POWER : "OnOff"
+     MUTE  : "Mute"
+     VOL_UP : "VolUp"
+     VOL_DOWN : "VolDown"
+     PAUSE : "Pause"
+     DOWN : "NavDown"
+     LEFT : "NavLeft"
+     RIGHT : "NavRight"
+     SELECT : "NavEnter"
+     HOME : "Home"
+     #---------NON-PORTABLE:--------------
+     BACK : "Back"
+     CROSS : "Cross"
+     MIC : "Mic"
+     RGYB : "Rgyb"
+     MENU : "Menu"
+     PICK_UP : "PickUp"
+     EXIT: "Back"
+     EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
+     #------------------------------------
 
-    remoteCommanderMap1:
-        name : "tpv"
-        prefix: "TPV="
-        codes:
-            #-------------PORTABLE:--------------
-            NUM_0 : "0"
-            NUM_1 : "1"
-            NUM_2 : "2"
-            NUM_3 : "3"
-            NUM_4 : "4"
-            NUM_5 : "5"
-            NUM_6 : "6"
-            NUM_7 : "7"
-            NUM_8 : "8"
-            NUM_9 : "9"
-            MUTE  : "Mute"
-            CHANNEL_UP  : "Ch+"
-            CHANNEL_DOWN : "Ch-"
-            UP : "NavUp"
-            DOWN : "NavDown"
-            LEFT : "NavLeft"
-            RIGHT : "NavRight"
-            SELECT : "NavEnter"
-            #---------NON-PORTABLE:--------------
-            TEST : "Test"
-            RST : "Rst"
-            FAC : "Fac"
-            CSM : "Csm"
-            PATTERN : "Pattern"
-            ANTENNA_CABLE : "AntennaCable"
-            PRE_CH : "PreCh"
-            VOL_MAX : "VolMax"
-            CTC : "Ctc"
-            VOL_BUZZ : "VolBuzz"
-            MENU : "Menu"
-            BI : "BI"
-            CH_SCAN : "ChScan"
-            CCTT : "Cctt"
-            PIC : "Pic"
-            LOG_LED : "LogLed"
-            AUDIO : "Audio"
-            D2D3 : "D2D3"
-            ARC : "Arc"
-            CIP : "Ci+"
-            VIRGIN : "Virgin"
-            CVBS : "Cvbs"
-            YPBPR_SCART : "YpbprScart"
-            HDMI : "Hdmi"
-            VGA : "Vga"
-            REGIN : "Regin"
-            CLONE : "Clone"
-            RESERVE1 : "Reserve1"
-            DCR : "Dcr"
-            WIFI_SSID : "WifiSsid"
-            BLK : "Blk"
-            WP : "Wp"
-            LIGHT_SENSOR : "LightSensor"
-            USB : "Usb"
-            RJ45 : "Rj45"
-            RS232 : "Rs232"
-            RESERVE2 : "Reserve2"
-            EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
-            #------------------------------------
+remoteCommanderMap1:
+  name : "tpv"
+  prefix: "TPV="
+  codes:
+    #-------------PORTABLE:--------------
+    NUM_0 : "0"
+    NUM_1 : "1"
+    NUM_2 : "2"
+    NUM_3 : "3"
+    NUM_4 : "4"
+    NUM_5 : "5"
+    NUM_6 : "6"
+    NUM_7 : "7"
+    NUM_8 : "8"
+    NUM_9 : "9"
+    MUTE  : "Mute"
+    CHANNEL_UP  : "Ch+"
+    CHANNEL_DOWN : "Ch-"
+    UP : "NavUp"
+    DOWN : "NavDown"
+    LEFT : "NavLeft"
+    RIGHT : "NavRight"
+    SELECT : "NavEnter"
+    #---------NON-PORTABLE:--------------
+    TEST : "Test"
+    RST : "Rst"
+    FAC : "Fac"
+    CSM : "Csm"
+    PATTERN : "Pattern"
+    ANTENNA_CABLE : "AntennaCable"
+    PRE_CH : "PreCh"
+    VOL_MAX : "VolMax"
+    CTC : "Ctc"
+    VOL_BUZZ : "VolBuzz"
+    MENU : "Menu"
+    BI : "BI"
+    CH_SCAN : "ChScan"
+    CCTT : "Cctt"
+    PIC : "Pic"
+    LOG_LED : "LogLed"
+    AUDIO : "Audio"
+    D2D3 : "D2D3"
+    ARC : "Arc"
+    CIP : "Ci+"
+    VIRGIN : "Virgin"
+    CVBS : "Cvbs"
+    YPBPR_SCART : "YpbprScart"
+    HDMI : "Hdmi"
+    VGA : "Vga"
+    REGIN : "Regin"
+    CLONE : "Clone"
+    RESERVE1 : "Reserve1"
+    DCR : "Dcr"
+    WIFI_SSID : "WifiSsid"
+    BLK : "Blk"
+    WP : "Wp"
+    LIGHT_SENSOR : "LightSensor"
+    USB : "Usb"
+    RJ45 : "Rj45"
+    RS232 : "Rs232"
+    RESERVE2 : "Reserve2"
+    EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
+    #------------------------------------
 
-    remoteCommanderMap2:
-        name: "xmp_d" # Works with XR100)
-        prefix: "XMP_d="
-        codes:
-            POWER: "OnOff"
-            HOME: "Home"
-            CROSS: "Cross"
-            MENU: "Menu" # ... on remote
-            UP: "NavUp"
-            DOWN: "NavDown"
-            RIGHT: "NavRight"
-            LEFT: "NavLeft"
-            SELECT: "NavEnter"
-            BACK: "Back"
-            EXIT: "Back"
-            NUM_1: "1"
-            NUM_2: "2"
-            NUM_3: "3"
-            NUM_4: "4"
-            NUM_5: "5"
-            NUM_6: "6"
-            NUM_7: "7"
-            NUM_8: "8"
-            NUM_9: "9"
-            NUM_0: "0"
-            INPUT : "Input"
-            OPTIONS : "Options"
-            EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
-            INPUT_HOLD : "Input DURATION=2000 COR0=10 COR1=-5"
+remoteCommanderMap2:
+  name: "xmp_d" # Works with XR100)
+  prefix: "XMP_d="
+  codes:
+    POWER: "OnOff"
+    HOME: "Home"
+    CROSS: "Cross"
+    MENU: "Menu" # ... on remote
+    UP: "NavUp"
+    DOWN: "NavDown"
+    RIGHT: "NavRight"
+    LEFT: "NavLeft"
+    SELECT: "NavEnter"
+    BACK: "Back"
+    EXIT: "Back"
+    NUM_1: "1"
+    NUM_2: "2"
+    NUM_3: "3"
+    NUM_4: "4"
+    NUM_5: "5"
+    NUM_6: "6"
+    NUM_7: "7"
+    NUM_8: "8"
+    NUM_9: "9"
+    NUM_0: "0"
+    INPUT : "Input"
+    OPTIONS : "Options"
+    EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
+    INPUT_HOLD : "Input DURATION=2000 COR0=10 COR1=-5"
 
-    remoteCommanderMap3:
-        name: "xmp_e"
-        prefix: "XMP_e="
-        codes:
-            POWER: "OnOff"
-            HOME: "Home"
-            CROSS: "Cross"
-            MENU: "Menu" # ... on remote
-            UP: "NavUp"
-            DOWN: "NavDown"
-            RIGHT: "NavRight"
-            LEFT: "NavLeft"
-            SELECT: "NavEnter"
-            BACK: "Back"
-            EXIT: "Back"
-            NETFLIX: "Netflix"
-            PRIME_VIDEO: "PrimeVideo"
-            PEACOCK: "Peacock"
-            DISNEY: "Disney"
-            NUM_1: "1"
-            NUM_2: "2"
-            NUM_3: "3"
-            NUM_4: "4"
-            NUM_5: "5"
-            NUM_6: "6"
-            NUM_7: "7"
-            NUM_8: "8"
-            NUM_9: "9"
-            NUM_0: "0"
-            INPUT : "Input"
-            OPTIONS : "Options"
-            EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
-            INPUT_HOLD : "Input DURATION=2000 COR0=10 COR1=-5"
+remoteCommanderMap3:
+  name: "xmp_e"
+  prefix: "XMP_e="
+  codes:
+    POWER: "OnOff"
+    HOME: "Home"
+    CROSS: "Cross"
+    MENU: "Menu" # ... on remote
+    UP: "NavUp"
+    DOWN: "NavDown"
+    RIGHT: "NavRight"
+    LEFT: "NavLeft"
+    SELECT: "NavEnter"
+    BACK: "Back"
+    EXIT: "Back"
+    NETFLIX: "Netflix"
+    PRIME_VIDEO: "PrimeVideo"
+    PEACOCK: "Peacock"
+    DISNEY: "Disney"
+    NUM_1: "1"
+    NUM_2: "2"
+    NUM_3: "3"
+    NUM_4: "4"
+    NUM_5: "5"
+    NUM_6: "6"
+    NUM_7: "7"
+    NUM_8: "8"
+    NUM_9: "9"
+    NUM_0: "0"
+    INPUT : "Input"
+    OPTIONS : "Options"
+    EXIT_WAIT: "Back DURATION=5000 COR0=10 COR1=-5"
+    INPUT_HOLD : "Input DURATION=2000 COR0=10 COR1=-5"
 ```
