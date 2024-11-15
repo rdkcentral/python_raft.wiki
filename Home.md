@@ -7,7 +7,7 @@
 ## Raft Modules
 
 - [Command Modules](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/command_modules.md)
-- [Common Remote](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/common_remote.md)
+- [Common Remote](https://github.com/rdkcentral/python_raft/wiki/Common-Remote) - Updated
 - [Config Parser](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/config_parser.md)
 - [Device Manager](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/device_manager.md)
 - [Log Module](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/log_module.md)
