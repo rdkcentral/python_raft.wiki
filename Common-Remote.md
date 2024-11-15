@@ -29,6 +29,39 @@ This document describes the `commonRemote` module, a Python module designed to p
     * `setKeyMap(name)`: Switches to the specified key map.
     * `getKeyMap()`: Returns the currently active key map.
 
+## Configuring the Remote Control Class
+
+The remote control interface is configured from the main framework wide `config.yaml` using the subsection YAML snippet:
+
+```yaml
+remoteController:
+    # [ type: "olimex" ip: "192.168.0.17" port: 7 map: "rc6"]
+    # [ type: "skyProc" map: "skyq_map" ]
+    # [ type: "arduino" map: "arduino" port: 'COM8' baudrate: 9600]
+    # [ type: "None" ]
+    type: "olimex"
+    map: "xmp_a"
+    port: 7
+    ip: "192.168.0.103"
+    config: "commander_maps.yaml"
+```
+
+This configuration specifies that:
+
+- **`type: "olimex"`:** An Olimex remote control device is used for sending commands.
+- **`map: "xmp_a"`:** The key map named "xmp_a" will be used to translate standardized key names to the specific codes required by the Olimex remote. This map should be defined as per the [Key Mapping Metchanism](#key-mapping-machanism) below.
+- **`port: 7`:** The port number used to communicate with the Olimex device.
+- **`ip: "192.168.0.103"`:** The IP address of the Olimex remote control device.
+- **`config`:** "commander_maps.yaml": This explicitly specifies the YAML file that contains the definitions of the key maps.
+
+### Supported Remote Types
+
+The `commonRemote` module supports the following remote control types:
+
+* **`olimex`:** For Olimex remote control devices. Requires `ip` and `port` in the configuration.
+* **`skyProc`:** For SkyProc remote control devices.
+* **`arduino`:** For Arduino based remote control solutions. Requires `port` and `baudrate` in the configuration.
+* **`None`:**  For simulating remote control actions or using alternative control mechanisms.
 
 ## Key Mapping Mechanism
 
@@ -45,12 +78,12 @@ This document describes the `commonRemote` module, a Python module designed to p
        POWER: "0x0C"
    ```
 
-3. **Key Translation:** When `sendKey("POWER")` is called:
+3. **Key Translation:** When `sendKey(rc.POWER)` is called:
 
    * The `commonRemoteClass` retrieves the active key map.
-   * It looks up "POWER" in the map and finds its corresponding code (e.g., "0x0C").
+   * It looks up enum "rc.POWER" in the map and finds its corresponding code (e.g., "0x0C").
    * If a prefix is defined (e.g., "OLIMEX_"), it's added to the code.
-   * The final command (e.g., "OLIMEX_0x0C") is sent to the remote.
+   * The final command (e.g., "OLIMEX_0x0C") is sent to the remote device.
 
 ## Usage Example
 
@@ -75,17 +108,9 @@ my_remote.sendKey(rc.ENTER)
 * **Maintainability:** Key mappings are centralized in configuration files, making updates and modifications easier.
 * **Flexibility:** Supports various remote types and allows for custom key mappings.
 
-## Configuration
-
-The `remoteConfig` dictionary should contain the following keys:
-
-* `type`: The type of remote control (e.g., "olimex", "sky_proc", "arduino").
-* `map`: The name of the key map to use.
-* `config`:  Path to the YAML file containing the key map definitions.
-
 ## Key Map Files
 
-Key map files are YAML files that define the mapping between standard key names and remote-specific key codes. Each file can contain multiple key maps, each with a unique name.
+Key map files are YAML files that define the mapping between enum test key names and remote-specific key codes. Each file can contain multiple key maps, each with a unique name.
 
 **Example `olimex_map.yml`:**
 
@@ -101,7 +126,7 @@ remoteMaps:
       SELECT: "select"
 ```
 
-## Example remote commander maps
+## Example multi remote commander maps
 
 ```yaml
 remoteMaps:
