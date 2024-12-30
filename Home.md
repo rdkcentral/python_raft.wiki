@@ -26,7 +26,7 @@
 * **[Power Control](https://github.com/rdkcentral/python_raft/wiki/Core-Framework:-Power-Control):** Manage device power states.
 * **[Rack Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/rack_controller.md):** Interact with hardware racks and test equipment.
 * **[Test Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/test_control.md):** Core framework for organizing and executing tests.
-* **[Webpage Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/webpage_controller.md):** Interact with web pages through a browser.
+* **[Webpage Controller](https://github.com/rdkcentral/python_raft/blob/master/docs/design/webpage_controller_design.md):** Interact with web pages through a browser.
 * **[HDMI-CEC-Controller-Extension](https://github.com/rdkcentral/python_raft/wiki/HDMI-CEC-Controller-Extension):**  Support HDMI-CEC control.
 
 ## Framework Plugins
