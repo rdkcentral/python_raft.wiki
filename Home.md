@@ -18,7 +18,7 @@
 ## Raft Modules
 
 * **[Command Modules](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/command_modules.md):** Execute shell commands and interact with the device's OS.
-* **[Common Remote](https://github.com/rdkcentral/python_raft/wiki/Common-Remote):** Control various remote control devices with key mapping and configuration.
+* **[Common Remote](https://github.com/rdkcentral/python_raft/wiki/Core-Framework:-Common-Remote):** Control various remote control devices with key mapping and configuration.
 * **[Config Parser](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/config_parser.md):** Parse configuration files.
 * **[Device Manager](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/device_manager.md):** Manage connections and communication with devices.
 * **[Log Module](https://github.com/rdkcentral/python_raft/blob/master/docs/modules/log_module.md):** Flexible logging framework for test activities.
